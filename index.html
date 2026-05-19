@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Export Form Data to CSV</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              900: '#0f172a',
+              800: '#111827',
+              700: '#1f2937',
+              600: '#334155',
+              500: '#10b981'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body {
+      min-height: 100%;
+      background-color: #0f172a;
+    }
+  </style>
+</head>
+<body class="antialiased text-slate-100">
+  <div class="min-h-screen flex items-center justify-center px-4 py-10">
+    <div class="w-full max-w-xl bg-slate-900/90 border border-slate-700 shadow-2xl shadow-slate-950/40 rounded-3xl backdrop-blur-xl overflow-hidden">
+      <div class="p-8 md:p-10">
+        <div class="space-y-4 text-center mb-8">
+          <p class="text-sm uppercase tracking-[0.3em] text-emerald-400">Client-side export</p>
+          <h1 class="text-3xl md:text-4xl font-semibold text-slate-100">Capture user details and download CSV</h1>
+          <p class="max-w-2xl mx-auto text-slate-400">Fill in the form below, then click Save to generate a CSV file on your device instantly.</p>
+        </div>
+
+        <form id="userForm" class="space-y-6">
+          <div class="grid gap-6 sm:grid-cols-2">
+            <label class="block">
+              <span class="text-sm font-medium text-slate-300">Full Name</span>
+              <input id="fullName" type="text" autocomplete="name" required class="mt-2 w-full rounded-2xl border border-slate-700 bg-slate-950/80 px-4 py-3 text-slate-100 placeholder:text-slate-500 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20" placeholder="Jane Doe" />
+            </label>
+
+            <label class="block">
+              <span class="text-sm font-medium text-slate-300">Age</span>
+              <input id="age" type="number" min="0" autocomplete="bday" required class="mt-2 w-full rounded-2xl border border-slate-700 bg-slate-950/80 px-4 py-3 text-slate-100 placeholder:text-slate-500 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20" placeholder="28" />
+            </label>
+          </div>
+
+          <label class="block">
+            <span class="text-sm font-medium text-slate-300">Phone Number</span>
+            <input id="phone" type="tel" autocomplete="tel" required class="mt-2 w-full rounded-2xl border border-slate-700 bg-slate-950/80 px-4 py-3 text-slate-100 placeholder:text-slate-500 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20" placeholder="(123) 456-7890" />
+          </label>
+
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <p class="text-sm text-slate-400">Your inputs are saved in browser storage and exported as <span class="font-semibold text-emerald-300">output.csv</span>.</p>
+            <button type="submit" class="inline-flex items-center justify-center rounded-2xl bg-emerald-500 px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-300/60 focus:ring-offset-2 focus:ring-offset-slate-900">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const userForm = document.getElementById('userForm');
+    const STORAGE_KEY = 'userDetailsCsvRows';
+    const OUTPUT_FILENAME = 'output.csv';
+
+    function escapeCsvValue(value) {
+      const stringValue = String(value).replace(/"/g, '""');
+      return `"${stringValue}"`;
+    }
+
+    function getStoredRows() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch (error) {
+        localStorage.removeItem(STORAGE_KEY);
+        return [];
+      }
+    }
+
+    function saveRowToStorage(row) {
+      const rows = getStoredRows();
+      rows.push(row);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(rows));
+      return rows;
+    }
+
+    function buildCsv(headers, rows) {
+      const headerLine = headers.map(escapeCsvValue).join(',');
+      const body = rows.map(row => row.map(escapeCsvValue).join(',')).join('\n');
+      return `${headerLine}\n${body}\n`;
+    }
+
+    function downloadCsvFile(filename, csvContent) {
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.setAttribute('href', url);
+      link.setAttribute('download', filename);
+      link.style.display = 'none';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    userForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      const fullName = document.getElementById('fullName').value.trim();
+      const age = document.getElementById('age').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const headers = ['Full Name', 'Age', 'Phone Number'];
+      const row = [fullName, age, phone];
+
+      const rows = saveRowToStorage(row);
+      const csv = buildCsv(headers, rows);
+
+      downloadCsvFile(OUTPUT_FILENAME, csv);
+      userForm.reset();
+      document.getElementById('fullName').focus();
+    });
+  </script>
+</body>
+</html>
