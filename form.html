@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Export Form | Trail</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              900: '#0f172a',
+              800: '#111827',
+              700: '#1f2937',
+              600: '#334155',
+              500: '#10b981'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body {
+      min-height: 100%;
+      background-color: #0f172a;
+    }
+  </style>
+</head>
+<body class="antialiased text-slate-100">
+  <header class="border-b border-slate-800 bg-slate-950/90 backdrop-blur-sm">
+    <div class="max-w-6xl mx-auto px-4 py-5 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <a href="index.html" class="text-2xl font-semibold text-emerald-300">Trail</a>
+      <nav class="flex flex-wrap items-center gap-4 text-slate-300">
+        <a href="index.html" class="hover:text-white">Home</a>
+        <a href="form.html" class="hover:text-white">Export Form</a>
+        <a href="about.html" class="hover:text-white">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="min-h-[calc(100vh-80px)] flex items-center justify-center px-4 py-12">
+    <div class="w-full max-w-3xl rounded-[2rem] border border-slate-800 bg-slate-900/90 p-8 shadow-2xl shadow-slate-950/40 backdrop-blur-xl">
+      <div class="space-y-6">
+        <div class="space-y-3 text-center">
+          <p class="text-sm uppercase tracking-[0.3em] text-emerald-400">Client-side CSV export</p>
+          <h1 class="text-3xl font-semibold text-slate-100 sm:text-4xl">Capture user details and download CSV</h1>
+          <p class="max-w-2xl mx-auto text-slate-400">Enter a name, age, and phone number to append a row in browser storage and export the file as <code class="rounded bg-slate-800 px-2 py-1 text-sm text-emerald-300">output.csv</code>.</p>
+        </div>
+
+        <form id="userForm" class="space-y-6">
+          <div class="grid gap-6 sm:grid-cols-2">
+            <label class="block">
+              <span class="text-sm font-medium text-slate-300">Full Name</span>
+              <input id="fullName" type="text" autocomplete="name" required class="mt-2 w-full rounded-2xl border border-slate-700 bg-slate-950/80 px-4 py-3 text-slate-100 placeholder:text-slate-500 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20" placeholder="Jane Doe" />
+            </label>
+
+            <label class="block">
+              <span class="text-sm font-medium text-slate-300">Age</span>
+              <input id="age" type="number" min="0" autocomplete="bday" required class="mt-2 w-full rounded-2xl border border-slate-700 bg-slate-950/80 px-4 py-3 text-slate-100 placeholder:text-slate-500 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20" placeholder="28" />
+            </label>
+          </div>
+
+          <label class="block">
+            <span class="text-sm font-medium text-slate-300">Phone Number</span>
+            <input id="phone" type="tel" autocomplete="tel" required class="mt-2 w-full rounded-2xl border border-slate-700 bg-slate-950/80 px-4 py-3 text-slate-100 placeholder:text-slate-500 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20" placeholder="(123) 456-7890" />
+          </label>
+
+          <div class="grid gap-4 sm:grid-cols-[1fr_auto] sm:items-center">
+            <p class="text-sm text-slate-400">Your entries are stored locally and exported as a single CSV file.</p>
+            <button type="submit" class="inline-flex items-center justify-center rounded-2xl bg-emerald-500 px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-300/60 focus:ring-offset-2 focus:ring-offset-slate-900">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const userForm = document.getElementById('userForm');
+    const STORAGE_KEY = 'userDetailsCsvRows';
+    const OUTPUT_FILENAME = 'output.csv';
+
+    function escapeCsvValue(value) {
+      const stringValue = String(value).replace(/"/g, '""');
+      return `"${stringValue}"`;
+    }
+
+    function getStoredRows() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch (error) {
+        localStorage.removeItem(STORAGE_KEY);
+        return [];
+      }
+    }
+
+    function saveRowToStorage(row) {
+      const rows = getStoredRows();
+      rows.push(row);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(rows));
+      return rows;
+    }
+
+    function buildCsv(headers, rows) {
+      const headerLine = headers.map(escapeCsvValue).join(',');
+      const body = rows.map(row => row.map(escapeCsvValue).join(',')).join('\n');
+      return `${headerLine}\n${body}\n`;
+    }
+
+    function downloadCsvFile(filename, csvContent) {
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.setAttribute('href', url);
+      link.setAttribute('download', filename);
+      link.style.display = 'none';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    userForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      const fullName = document.getElementById('fullName').value.trim();
+      const age = document.getElementById('age').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const headers = ['Full Name', 'Age', 'Phone Number'];
+      const row = [fullName, age, phone];
+
+      const rows = saveRowToStorage(row);
+      const csv = buildCsv(headers, rows);
+
+      downloadCsvFile(OUTPUT_FILENAME, csv);
+      userForm.reset();
+      document.getElementById('fullName').focus();
+    });
+  </script>
+</body>
+</html>

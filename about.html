@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About | Trail</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              900: '#0f172a',
+              800: '#111827',
+              700: '#1f2937',
+              600: '#334155',
+              500: '#10b981'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body {
+      min-height: 100%;
+      background-color: #0f172a;
+    }
+  </style>
+</head>
+<body class="antialiased text-slate-100">
+  <header class="border-b border-slate-800 bg-slate-950/90 backdrop-blur-sm">
+    <div class="max-w-6xl mx-auto px-4 py-5 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <a href="index.html" class="text-2xl font-semibold text-emerald-300">Trail</a>
+      <nav class="flex flex-wrap items-center gap-4 text-slate-300">
+        <a href="index.html" class="hover:text-white">Home</a>
+        <a href="form.html" class="hover:text-white">Export Form</a>
+        <a href="about.html" class="hover:text-white">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="min-h-[calc(100vh-80px)] px-4 py-12">
+    <div class="mx-auto max-w-4xl rounded-[2rem] border border-slate-800 bg-slate-900/90 p-8 shadow-2xl shadow-slate-950/40 backdrop-blur-xl">
+      <div class="space-y-8">
+        <div class="space-y-4">
+          <p class="text-sm uppercase tracking-[0.3em] text-emerald-400">How it works</p>
+          <h1 class="text-3xl font-semibold text-slate-100 sm:text-4xl">Static GitHub Pages deployment with a form-powered CSV export</h1>
+          <p class="text-slate-400">This project has three pages and is ready for static hosting. The form page saves details in browser storage and generates a downloadable CSV file, while the homepage and about page provide navigation and context.</p>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-3">
+          <div class="rounded-3xl border border-slate-800 bg-slate-950/90 p-6">
+            <h2 class="text-xl font-semibold text-slate-100">Pages</h2>
+            <ul class="mt-4 space-y-3 text-slate-400">
+              <li><strong class="text-slate-200">Home</strong> — landing page with quick links.</li>
+              <li><strong class="text-slate-200">Export Form</strong> — submit user data and download a CSV.</li>
+              <li><strong class="text-slate-200">About</strong> — deployment and feature summary.</li>
+            </ul>
+          </div>
+
+          <div class="rounded-3xl border border-slate-800 bg-slate-950/90 p-6">
+            <h2 class="text-xl font-semibold text-slate-100">CSV behavior</h2>
+            <ul class="mt-4 space-y-3 text-slate-400">
+              <li>Submissions are appended to rows in `localStorage`.</li>
+              <li>Each save downloads the file as <code class="rounded bg-slate-800 px-2 py-1 text-sm text-emerald-300">output.csv</code>.</li>
+              <li>Headers are preserved: Full Name, Age, Phone Number.</li>
+            </ul>
+          </div>
+
+          <div class="rounded-3xl border border-slate-800 bg-slate-950/90 p-6">
+            <h2 class="text-xl font-semibold text-slate-100">Deploy</h2>
+            <p class="mt-4 text-slate-400">Push this repo to GitHub and enable Pages from the repository settings. The site can then be accessed at:</p>
+            <p class="mt-4 rounded-3xl bg-slate-950/80 p-4 text-slate-200">https://jksharmila-in.github.io/trail/</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
