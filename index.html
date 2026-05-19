@@ -1,84 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trail | Static CSV Export</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              900: '#0f172a',
-              800: '#111827',
-              700: '#1f2937',
-              600: '#334155',
-              500: '#10b981'
-            }
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    html, body {
-      min-height: 100%;
-      background-color: #0f172a;
-    }
-  </style>
-</head>
-<body class="antialiased text-slate-100">
-  <header class="border-b border-slate-800 bg-slate-950/90 backdrop-blur-sm">
-    <div class="max-w-6xl mx-auto px-4 py-5 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-      <a href="index.html" class="text-2xl font-semibold text-emerald-300">Trail</a>
-      <nav class="flex flex-wrap items-center gap-4 text-slate-300">
-        <a href="index.html" class="hover:text-white">Home</a>
-        <a href="form.html" class="hover:text-white">Export Form</a>
-        <a href="about.html" class="hover:text-white">About</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="min-h-[calc(100vh-80px)] flex items-center justify-center px-4 py-12">
-    <div class="w-full max-w-5xl rounded-[2rem] border border-slate-800 bg-slate-900/90 p-8 shadow-2xl shadow-slate-950/50 backdrop-blur-xl">
-      <div class="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] items-center">
-        <section class="space-y-6">
-          <div class="space-y-3">
-            <p class="inline-flex rounded-full bg-emerald-500/10 px-4 py-1 text-sm font-medium text-emerald-300">Static site on GitHub Pages</p>
-            <h1 class="text-4xl font-semibold tracking-tight text-slate-100 sm:text-5xl">Three pages, one modern static site.</h1>
-            <p class="max-w-xl text-slate-400">Browse the export form, learn how the CSV flow works, and preview a clean landing page that is ready to deploy on GitHub Pages.</p>
-          </div>
-
-          <div class="grid gap-4 sm:grid-cols-2">
-            <a href="form.html" class="rounded-3xl border border-emerald-500/10 bg-emerald-500/5 px-6 py-5 text-left transition hover:border-emerald-400/30 hover:bg-emerald-500/10">
-              <p class="text-sm font-semibold text-emerald-300">Export Form</p>
-              <p class="mt-2 text-slate-300">Open the form page to enter user details and download the CSV file.</p>
-            </a>
-            <a href="about.html" class="rounded-3xl border border-slate-700 bg-slate-950/80 px-6 py-5 text-left transition hover:border-slate-500/30 hover:bg-slate-900/90">
-              <p class="text-sm font-semibold text-slate-100">About the site</p>
-              <p class="mt-2 text-slate-400">Read how the project stores rows locally and delivers a static CSV export experience.</p>
-            </a>
-          </div>
-        </section>
-
-        <section class="rounded-[2rem] border border-slate-800 bg-slate-950/80 p-8 shadow-xl shadow-slate-950/20">
-          <h2 class="text-xl font-semibold text-slate-100">Site structure</h2>
-          <ul class="mt-5 space-y-4 text-slate-400">
-            <li class="rounded-2xl border border-slate-800 bg-slate-900/90 p-4">
-              <strong class="text-slate-100">Home</strong> — the landing page with navigation and page links.
-            </li>
-            <li class="rounded-2xl border border-slate-800 bg-slate-900/90 p-4">
-              <strong class="text-slate-100">Export Form</strong> — enter details, save rows, and download `output.csv`.
-            </li>
-            <li class="rounded-2xl border border-slate-800 bg-slate-900/90 p-4">
-              <strong class="text-slate-100">About</strong> — explanation and deployment guidance.
-            </li>
-          </ul>
-        </section>
-      </div>
-    </div>
-  </main>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trail | React CSV Export</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
